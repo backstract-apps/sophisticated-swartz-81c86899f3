@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sophisticated-swartz-81c86899f3-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-0e0026-coll-741eccd258984fdcb39ea35a288174f0/ # e.g. /infallible-naveen-... sophisticated-swartz-81c86899f3/
+  scaleTargetRef:
+    name: sophisticated-swartz-81c86899f3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sophisticated-swartz-81c86899f3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
